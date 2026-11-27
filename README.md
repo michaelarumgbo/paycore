@@ -4,6 +4,7 @@ PayCore - Idempotent Payment &amp; Double-Entry Ledger Engine
 
 # Folder Structure
 
+```
 paycore/
 ├── .github/
 │ └── workflows/
@@ -53,6 +54,7 @@ paycore/
 ├── .env.example # Template for DATABASE_URL, REDIS_URL, WEBHOOK_SECRET, PORT
 ├── .gitignore
 └── package.json
+```
 
 # Routes
 
@@ -72,6 +74,7 @@ paycore/
 
 ## System &amp; Developer Experience
 
-|Method|Endpoint|Middlewares|Status Codes|Description|
-|GET|/health|None|200, 503|Pings PostgreSQL (SELECT 1) and Redis (PING) to report live system health for Render/Railway monitoring.|
-|GET|/docs|None|200|Interactive Swagger UI for testing endpoints directly in the browser.|
+| Method | Endpoint | Middlewares | Status Codes | Description                                                                                              |
+| ------ | -------- | ----------- | ------------ | -------------------------------------------------------------------------------------------------------- |
+| GET    | /health  | None        | 200, 503     | Pings PostgreSQL (SELECT 1) and Redis (PING) to report live system health for Render/Railway monitoring. |
+| GET    | /docs    | None        | 200          | Interactive Swagger UI for testing endpoints directly in the browser.                                    |
