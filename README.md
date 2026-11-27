@@ -58,21 +58,23 @@ paycore/
 
 # Routes
 
-## Wallet &amp; Ledger Domain(/api/v1/accounts)
+### Wallet &amp; Ledger Domain (/api/v1/accounts)
 
-|Method|Endpoint|Middlewares|Status Codes|Description|
-|POST |/api/v1/accounts |Rate Limiter, Validate |201, 400, 409, 429 |Creates a new wallet account (0 initial balance in minor units/kobo).|
-|GET |/api/v1/accounts/:id |Rate Limiter, Auth |200, 401, 404, 429 |Retrieves current balance, currency, and account status (ACTIVE/FROZEN).|
-|GET |/api/v1/accounts/:id/ledger |Rate Limiter, Auth |200, 401, 404, 429 |Cursor/offset paginated double-entry audit log (DEBIT / CREDIT entries).|
+| Method | Endpoint                    | Middlewares            | Status Codes       | Description                                                              |
+| ------ | --------------------------- | ---------------------- | ------------------ | ------------------------------------------------------------------------ |
+| POST   | /api/v1/accounts            | Rate Limiter, Validate | 201, 400, 409, 429 | Creates a new wallet account (0 initial balance in minor units/kobo).    |
+| GET    | /api/v1/accounts/:id        | Rate Limiter, Auth     | 200, 401, 404, 429 | Retrieves current balance, currency, and account status (ACTIVE/FROZEN). |
+| GET    | /api/v1/accounts/:id/ledger | Rate Limiter, Auth     | 200, 401, 404, 429 | Cursor/offset paginated double-entry audit log (DEBIT / CREDIT entries). |
 
-## Money Movement Domain (/api/v1/transfers &amp; /api/v1/webhooks)
+### Money Movement Domain (/api/v1/transfers &amp; /api/v1/webhooks)
 
-|Method|Endpoint|Middlewares|Status Codes|Description|
-|POST |/api/v1/transfers |Rate Limiter, Auth, Idempotency, Validate |201, 400, 409, 422, 429 |Peer-to-peer transfer. Requires Idempotency-Key header. Locks accounts in ascending ID order inside an ACID transaction. Returns 422 on insufficient f|unds.|
-|POST |/api/v1/webhooks/deposit |Idempotency, Validate |200, 401, 409 |Simulated payment gateway callback (charge.success). Verifies X-Webhook-Signature (HMAC-SHA256) and credits the target wallet via double-entry ledger.|
-|GET |/api/v1/transactions/:id |Rate Limiter, Auth |200, 401, 404, 429 |Fetches transaction status (PENDING, COMPLETED, FAILED) and reference metadata.|
+| Method | Endpoint                 | Middlewares                               | Status Codes            | Description                                                                                                                                            |
+| ------ | ------------------------ | ----------------------------------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ----- |
+| POST   | /api/v1/transfers        | Rate Limiter, Auth, Idempotency, Validate | 201, 400, 409, 422, 429 | Peer-to-peer transfer. Requires Idempotency-Key header. Locks accounts in ascending ID order inside an ACID transaction. Returns 422 on insufficient f | unds. |
+| POST   | /api/v1/webhooks/deposit | Idempotency, Validate                     | 200, 401, 409           | Simulated payment gateway callback (charge.success). Verifies X-Webhook-Signature (HMAC-SHA256) and credits the target wallet via double-entry ledger. |
+| GET    | /api/v1/transactions/:id | Rate Limiter, Auth                        | 200, 401, 404, 429      | Fetches transaction status (PENDING, COMPLETED, FAILED) and reference metadata.                                                                        |
 
-## System &amp; Developer Experience
+### System &amp; Developer Experience
 
 | Method | Endpoint | Middlewares | Status Codes | Description                                                                                              |
 | ------ | -------- | ----------- | ------------ | -------------------------------------------------------------------------------------------------------- |
