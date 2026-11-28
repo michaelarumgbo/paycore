@@ -4,6 +4,7 @@
   "description": "PayCore - Idempotent Payment &amp; Double-Entry Ledger Engine",
   "main": "index.js",
   "scripts": {
+    "dev": "nodemon src/server.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "repository": {
@@ -11,9 +12,23 @@
     "url": "git+https://github.com/michaelarumgbo/paycore.git"
   },
   "keywords": [],
-  "type": "commonjs",
+  "type": "module",
   "bugs": {
     "url": "https://github.com/michaelarumgbo/paycore/issues"
   },
-  "homepage": "https://github.com/michaelarumgbo/paycore#readme"
+  "homepage": "https://github.com/michaelarumgbo/paycore#readme",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "helmet": "^8.3.0",
+    "ioredis": "^6.1.0",
+    "jsonwebtoken": "^9.0.3",
+    "pg": "^8.23.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
 }
