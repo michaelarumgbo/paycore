@@ -86,3 +86,14 @@ paycore/
 | ------ | --------- | ----------- | ------------ | -------------------------------------------------------------------------------------------------------------------------- |
 | GET    | `/health` | None        | 200, 503     | Checks PostgreSQL (`SELECT 1`) and Redis (`PING`) connectivity to report live system health for Render/Railway monitoring. |
 | GET    | `/docs`   | None        | 200          | Provides interactive Swagger UI for testing API endpoints directly in the browser.                                         |
+
+### Payment States
+
+| State        | Meaning                    |
+| ------------ | -------------------------- |
+| `pending`    | Payment has been initiated |
+| `processing` | Payment is being processed |
+| `successful` | Payment was completed      |
+| `failed`     | Payment was unsuccessful   |
+| `cancelled`  | Payment was cancelled      |
+| `refunded`   | Money was returned         |

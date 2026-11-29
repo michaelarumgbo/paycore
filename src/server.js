@@ -1,6 +1,6 @@
 import dotenv from "dotenv";
 import app from "./app.js";
-import connection from "./config/db.js";
+import pool from "./config/db.js";
 import redis from "./config/redis.js";
 
 dotenv.config();
@@ -8,15 +8,9 @@ dotenv.config();
 const port = process.env.PORT || 3000;
 
 const startServer = async () => {
-  try {
-    await connection.connect();
-    console.log("Database Connected Successfully");
-    return app.listen(port, () => {
-      console.log(`Server running on PORT: ${port}`);
-    });
-  } catch (error) {
-    console.log("Database connection error:", error.message);
-  }
+  return app.listen(port, () => {
+    console.log(`Server running on PORT: ${port}`);
+  });
 };
 const server = await startServer();
 
@@ -44,7 +38,7 @@ const shutdown = async (signal) => {
       if (error) throw error;
 
       console.log("HTTP server closed");
-      await connection.end();
+      await pool.end();
       await redis.quit();
       // redis close goes here
 

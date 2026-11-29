@@ -3,7 +3,7 @@ import express from "express";
 import cors from "cors";
 import helmet from "helmet";
 import redis from "./config/redis.js";
-import connection from "./config/db.js";
+import pool from "./config/db.js";
 
 const app = express();
 const prod = process.env.NODE_ENV === "PRODUCTION";
@@ -33,7 +33,7 @@ app.get(`${base_url}/health`, async (req, res) => {
   let pg_responseTime;
   try {
     start = performance.now();
-    await connection.query("SELECT 1");
+    await pool.query("SELECT 1");
     end = performance.now();
     pg_responseTime = (end - start).toFixed(2);
 

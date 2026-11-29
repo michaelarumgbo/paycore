@@ -1,9 +1,7 @@
-import { Client } from "pg";
-import dotenv from "dotenv";
+import pg from "pg";
+const { Pool } = pg;
 
-dotenv.config();
-
-const connection = new Client({
+const pool = new Pool({
   host: process.env.PGHOST,
   port: process.env.PGPORT,
   user: process.env.PGUSER,
@@ -11,4 +9,17 @@ const connection = new Client({
   database: process.env.PGDATABASE,
 });
 
-export default connection;
+pool.on("connect", () => {
+  console.log("Connection Pool established with the Database");
+});
+
+pool.on("remove", () => {
+  console.log("PostgreSQL connection removed from pool");
+});
+
+pool.on("error", (err, client) => {
+  console.error("Unexpected error on idle client", err);
+  process.exit(-1);
+});
+
+export default pool;
