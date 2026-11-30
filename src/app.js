@@ -5,6 +5,8 @@ import helmet from "helmet";
 import redis from "./config/redis.js";
 import pool from "./config/db.js";
 import { generalLimiter } from "./middlewares/rateLimiter.js";
+import errorMiddleware from "./middlewares/errorMiddleware.js";
+import { NotFoundError } from "./errors.js";
 
 const app = express();
 app.set("trust proxy", 1);
@@ -70,5 +72,9 @@ app.get(`${base_url}/health`, generalLimiter, async (req, res) => {
     },
   });
 });
+
+// not found routes and error handler
+app.use((req, res, next) => next(NotFoundError("Route Not Found")));
+app.use(errorMiddleware);
 
 export default app;

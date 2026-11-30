@@ -2,7 +2,9 @@
 
 **PayCore – Idempotent Payment & Double-Entry Ledger Engine**
 
-PayCore is a payment processing and ledger engine designed to demonstrate reliable money movement through idempotent transactions, ACID guarantees, concurrency control, and double-entry bookkeeping.
+PayCore is a payment processing and ledger engine designed to demonstrate reliable money movement through idempotent transactions, ACID guarantees, concurrency control, and double-entry bookkeeping at its core.
+
+Currently it is in development mode - meaning not auth systems to identify users like, email and paassword or business authentication through API-KEY, but these features will be added in the future
 
 ## Folder Structure
 

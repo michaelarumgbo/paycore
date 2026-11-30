@@ -1,6 +1,6 @@
 import crypto from "node:crypto";
 import redis from "../config/redis.js";
-import { STATUS_CODES } from "../constant.js";
+import { STATUS_CODES } from "../constants.js";
 
 export function createRateLimiter({
   windowMs = 60_000,
