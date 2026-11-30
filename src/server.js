@@ -8,9 +8,17 @@ dotenv.config();
 const port = process.env.PORT || 3000;
 
 const startServer = async () => {
-  return app.listen(port, () => {
-    console.log(`Server running on PORT: ${port}`);
-  });
+  try {
+    await pool.query("SELECT 1");
+    if ((await redis.ping()) !== "PONG") {
+      throw new Error("Redis is not online");
+    }
+    return app.listen(port, () => {
+      console.log(`Server is running on PORT: ${port}`);
+    });
+  } catch (error) {
+    console.log("Error Starting Server:", error.message);
+  }
 };
 const server = await startServer();
 

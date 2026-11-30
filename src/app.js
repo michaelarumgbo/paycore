@@ -4,8 +4,10 @@ import cors from "cors";
 import helmet from "helmet";
 import redis from "./config/redis.js";
 import pool from "./config/db.js";
+import { generalLimiter } from "./middlewares/rateLimiter.js";
 
 const app = express();
+app.set("trust proxy", 1);
 const prod = process.env.NODE_ENV === "PRODUCTION";
 
 app.use(helmet());
@@ -19,7 +21,7 @@ app.use(
 
 // Routes
 const base_url = "/api/v1";
-app.get(`${base_url}/health`, async (req, res) => {
+app.get(`${base_url}/health`, generalLimiter, async (req, res) => {
   const uptime = {
     days: Math.floor(process.uptime() / 86400),
     hrs: Math.floor((process.uptime() % 3600) / 60),
