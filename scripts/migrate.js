@@ -1,13 +1,14 @@
 import "dotenv/config";
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+// import { fileURLToPath } from "node:url"; use if node version < 20.11.0
 import pg from "pg";
 
 const { Client } = pg;
 
 const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+// const __dirname = path.dirname(__filename); use if node version < 20.11.0
+const __dirname = import.meta.dirname;
 
 async function runMigrations() {
   if (!process.env.DB_URL) {

@@ -7,6 +7,10 @@ const pool = new Pool({
   user: process.env.PGUSER,
   password: process.env.PGPASSWORD,
   database: process.env.PGDATABASE,
+  ssl:
+    process.env.NODE_ENV === "PRODUCTION"
+      ? { rejectUnauthorized: false }
+      : false,
 });
 
 pool.on("connect", () => {
