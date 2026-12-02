@@ -66,11 +66,11 @@ paycore/
 
 **Base path:** `/api/v1/accounts`
 
-| Method | Endpoint                      | Middlewares            | Status Codes       | Description                                                                        |
-| ------ | ----------------------------- | ---------------------- | ------------------ | ---------------------------------------------------------------------------------- |
-| POST   | `/api/v1/accounts`            | Rate Limiter, Validate | 201, 400, 409, 429 | Creates a new wallet account with an initial balance of 0 (in minor units/kobo).   |
-| GET    | `/api/v1/accounts/:id`        | Rate Limiter, Auth     | 200, 401, 404, 429 | Retrieves current balance, currency, and account status (ACTIVE/FROZEN).           |
-| GET    | `/api/v1/accounts/:id/ledger` | Rate Limiter, Auth     | 200, 401, 404, 429 | Retrieves a cursor/offset-paginated double-entry audit log (DEBIT/CREDIT entries). |
+| Method | Endpoint                  | Middlewares             | Status Codes       | Description                                                                      |
+| ------ | ------------------------- | ----------------------- | ------------------ | -------------------------------------------------------------------------------- |
+| POST   | `/api/v1/accounts`        | Rate Limiter, Validate  | 201, 400, 409      | Creates a new wallet account with an initial balance of 0 (in minor units/kobo). |
+| GET    | `/api/v1/accounts/`       | Rate Limiter, Auth      | 200, 404, 429      | Retrieves current balance, currency, and account status (ACTIVE/FROZEN).         |
+| GET    | `/api/v1/accounts/ledger` | Rate Limiter, Auth(JWT) | 200, 401, 404, 429 | Retrieves a double-entry audit log (DEBIT/CREDIT entries).                       |
 
 ### 2. Money Movement Domain
 

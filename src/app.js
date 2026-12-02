@@ -7,6 +7,7 @@ import pool from "./config/db.js";
 import { generalLimiter } from "./middlewares/rateLimiter.js";
 import errorMiddleware from "./middlewares/errorMiddleware.js";
 import { NotFoundError } from "./errors.js";
+import generalRouter from "./routes/index.js";
 
 const app = express();
 app.set("trust proxy", 1);
@@ -72,6 +73,7 @@ app.get(`${base_url}/health`, generalLimiter, async (req, res) => {
     },
   });
 });
+app.use(base_url, generalRouter);
 
 // not found routes and error handler
 app.use((req, res, next) => next(NotFoundError("Route Not Found")));
