@@ -2,7 +2,7 @@
 
 **PayCore – Idempotent Payment & Double-Entry Ledger Engine**
 
-PayCore is a payment processing and ledger engine designed to demonstrate reliable money movement through idempotent transactions, ACID guarantees, concurrency control, and double-entry bookkeeping at its core.
+PayCore is a payment processing and ledger engine designed to demonstrate reliable money movement through idempotent transactions, ACID guarantees, concurrency control, and double-entry bookkeeping for internal transfers at its core.
 
 Currently it is in development mode - meaning not auth systems to identify users like, email and paassword or business authentication through API-KEY, but these features will be added in the future
 
@@ -30,14 +30,14 @@ paycore/
 │   │   └── ledgerRepo.js          # Double-entry DEBIT/CREDIT & transaction status queries
 │   ├── services/
 │   │   ├── accountService.js      # Wallet onboarding & balance queries
-│   │   └── transferService.js    # Orchestrates ACID transactions & deadlock-safe ID sorting
+│   │   └── transactionService.js    # Orchestrates ACID transactions & deadlock-safe ID sorting
 │   ├── controllers/
 │   │   ├── accountController.js
-│   │   └── transferController.js
+│   │   └── transactionController.js
 │   ├── routes/
 │   │   ├── index.js               # Aggregates v1 routes
 │   │   ├── accountRoutes.js
-│   │   └── transferRoutes.js
+│   │   └── transactionRoutes.js
 │   ├── app.js                     # Express app setup & middleware pipeline
 │   └── server.js                  # HTTP listener & graceful shutdown (closes PG pool & Redis)
 ├── migrations/
@@ -76,11 +76,12 @@ paycore/
 
 **Base paths:** `/api/v1/transfers` and `/api/v1/webhooks`
 
-| Method | Endpoint                   | Middlewares                               | Status Codes            | Description                                                                                                                                                                 |
-| ------ | -------------------------- | ----------------------------------------- | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| POST   | `/api/v1/transfers`        | Rate Limiter, Auth, Idempotency, Validate | 201, 400, 409, 422, 429 | Performs a peer-to-peer transfer. Requires an `Idempotency-Key` header. Locks accounts in ascending ID order inside an ACID transaction. Returns 422 on insufficient funds. |
-| POST   | `/api/v1/webhooks/deposit` | Idempotency, Validate                     | 200, 401, 409           | Simulates a payment gateway callback (`charge.success`). Verifies `X-Webhook-Signature` (HMAC-SHA256) and credits the target wallet through double-entry bookkeeping.       |
-| GET    | `/api/v1/transactions/:id` | Rate Limiter, Auth                        | 200, 401, 404, 429      | Retrieves transaction status (PENDING, COMPLETED, FAILED) and reference metadata.                                                                                           |
+| Method | Endpoint                    | Middlewares                               | Status Codes            | Description                                                                                                                                                                 |
+| ------ | --------------------------- | ----------------------------------------- | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| POST   | `/api/v1/transfers`         | Rate Limiter, Auth, Idempotency, Validate | 201, 400, 409, 422, 429 | Performs a peer-to-peer transfer. Requires an `Idempotency-Key` header. Locks accounts in ascending ID order inside an ACID transaction. Returns 422 on insufficient funds. |
+| POST   | `/api/v1/webhooks/withdraw` | Idempotency, Validate                     | 200, 401, 409           | Simulates a payment gateway debits the target wallet through double-entry bookkeeping.                                                                                      |
+| POST   | `/api/v1/webhooks/deposit`  | Idempotency, Validate                     | 200, 401, 409           | Simulates a payment gateway credits the target wallet through double-entry bookkeeping.                                                                                     |
+| GET    | `/api/v1/transactions/:id`  | Rate Limiter, Auth                        | 200, 401, 404, 429      | Retrieves transaction status (PENDING, COMPLETED, FAILED) and reference metadata.                                                                                           |
 
 ### 3. System & Developer Experience
 

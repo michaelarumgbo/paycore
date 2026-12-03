@@ -21,3 +21,6 @@ export const RateLimitReachedError = makeError(
   STATUS_CODES.RATE_LIMIT_EXCEEDED,
 );
 export const ConflictError = makeError(STATUS_CODES.CONFLICT);
+export const UnProcessableEntityError = makeError(
+  STATUS_CODES.UNPROCESSABLE_ENTITY,
+);
