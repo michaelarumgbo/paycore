@@ -38,7 +38,7 @@ export const depositToAccount = async ({
       );
     }
     const balance_before = BigInt(wallet.rows[0].balance);
-    const depositAmount = BigInt(amount);
+    const depositAmount = BigInt(amount * 100);
     const balance_after = balance_before + depositAmount;
 
     const reference = `DEP-${crypto.randomUUID()}`;
@@ -142,7 +142,7 @@ export const withdrawFromAccount = async ({
 
     // compute balance check
     const balance_before = BigInt(wallet.rows[0].balance);
-    const withdrawalAmount = BigInt(amount);
+    const withdrawalAmount = BigInt(amount * 100);
 
     if (balance_before < withdrawalAmount) {
       throw new UnProcessableEntityError(
@@ -236,7 +236,7 @@ export const executeTransfer = async ({
   amount,
   description,
 }) => {
-  const transferAmount = BigInt(amount);
+  const transferAmount = BigInt(amount * 100);
   const txReference = `TRF-${crypto.randomUUID()}`;
   const client = await pool.connect();
   try {

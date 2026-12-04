@@ -10,7 +10,7 @@ export const createWalletSchema = z.object({
   currency: z
     .string("currency is required")
     .trim()
-    .length(3, "currency must be a 3=letter code")
+    .length(3, "currency must be a 3-letter code")
     .toUpperCase(),
 });
 

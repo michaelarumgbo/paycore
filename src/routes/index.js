@@ -1,5 +1,6 @@
 import e from "express";
 import accountRouter from "./accountRoutes.js";
+import transactionRouter from "./transactionRoutes.js";
 import {
   generalLimiter,
   transferRateLimiter,
@@ -8,5 +9,6 @@ import {
 const router = e.Router();
 
 router.use("/accounts", generalLimiter, accountRouter);
+router.use("/transactions", transferRateLimiter, transactionRouter);
 
 export default router;
