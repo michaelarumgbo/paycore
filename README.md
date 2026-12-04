@@ -12,50 +12,47 @@ Currently it is in development mode - meaning not auth systems to identify users
 paycore/
 ├── .github/
 │   └── workflows/
-│       └── ci-cd.yml              # Runs Jest tests on Postgres/Redis services & triggers deploy
+│       └── ci-cd.yml                # Runs Jest tests on Postgres/Redis services & triggers deploy
 ├── src/
 │   ├── config/
-│   │   ├── env.js                 # Validates required env vars (DATABASE_URL, REDIS_URL, etc.)
-│   │   ├── db.js                  # PostgreSQL connection pool (pg) with SSL toggle for cloud DBs
-│   │   ├── redis.js               # Redis client setup (ioredis) compatible with Upstash/local Redis
-│   │   └── swagger.js             # OpenAPI / Swagger UI spec
+│   │   ├── db.js                    # PostgreSQL connection pool (pg) with SSL toggle for cloud DBs
+│   │   ├── redis.js                 # Redis client setup (ioredis) compatible with Upstash/local Redis
+│   │   └── swagger.js               # OpenAPI / Swagger UI spec
 │   ├── middlewares/
-│   │   ├── auth.js                # API key / JWT authentication for user & merchant endpoints
-│   │   ├── idempotency.js         # Redis Idempotency-Key deduplication & cached response replay
-│   │   ├── rateLimiter.js         # Redis ZSET sliding-window rate limiter
-│   │   ├── validate.js            # Request body/params schema validation (Zod or Joi)
-│   │   └── errorHandler.js        # Maps Postgres error codes (deadlocks, constraints) to HTTP status
-│   ├── repositories/
-│   │   ├── accountRepo.js         # Account creation & SELECT FOR UPDATE row-level locks
-│   │   └── ledgerRepo.js          # Double-entry DEBIT/CREDIT & transaction status queries
+│   │   ├── authMiddleware.js                # API key / JWT authentication for user & merchant endpoints
+│   │   ├── idempotency.js           # Redis Idempotency-Key deduplication & cached response replay
+│   │   ├── rateLimiter.js           # Redis ZSET sliding-window rate limiter
+│   │   ├── validate.js              # Request body/params schema validation (Zod or Joi)
+│   │   └── errorMiddleware.js       # Maps Postgres error codes (deadlocks, constraints) to HTTP status
 │   ├── services/
-│   │   ├── accountService.js      # Wallet onboarding & balance queries
+│   │   ├── accountService.js        # Wallet onboarding & balance queries
 │   │   └── transactionService.js    # Orchestrates ACID transactions & deadlock-safe ID sorting
 │   ├── controllers/
-│   │   ├── accountController.js
-│   │   └── transactionController.js
+│   │   ├── accountController.js     # Account creation & SELECT FOR UPDATE row-level locks
+│   │   └── transactionController.js # Double-entry DEBIT/CREDIT & transaction status queries
 │   ├── routes/
-│   │   ├── index.js               # Aggregates v1 routes
+│   │   ├── index.js                 # Aggregates v1 routes
 │   │   ├── accountRoutes.js
 │   │   └── transactionRoutes.js
-│   ├── app.js                     # Express app setup & middleware pipeline
-│   └── server.js                  # HTTP listener & graceful shutdown (closes PG pool & Redis)
+│   ├── app.js                       # Express app setup & middleware pipeline
+│   |── server.js                    # HTTP listener & graceful shutdown (closes PG pool & Redis)
+│   ├── env.js                       # Validates required env vars (DATABASE_URL, REDIS_URL, etc.)
 ├── migrations/
 │   ├── 001_create_accounts.sql
 │   ├── 002_create_transactions.sql
 │   └── 003_create_ledger_entries.sql
 ├── scripts/
-│   └── migrate.js                 # Lightweight Node script to execute SQL migrations in order
+│   └── migrate.js                   # Lightweight Node script to execute SQL migrations in order
 ├── tests/
 │   ├── integration/
-│   │   ├── concurrency.test.js    # Fires parallel transfers to prove zero double-spending
-│   │   ├── idempotency.test.js    # Replays identical Idempotency-Keys to prove single execution
-│   │   └── rateLimiter.test.js    # Verifies 429 Too Many Requests on sliding-window bursts
+│   │   ├── concurrency.test.js      # Fires parallel transfers to prove zero double-spending
+│   │   ├── idempotency.test.js      # Replays identical Idempotency-Keys to prove single execution
+│   │   └── rateLimiter.test.js      # Verifies 429 Too Many Requests on sliding-window bursts
 │   └── load/
-│       └── transfer-load.js       # k6 benchmark script for RPS & p95 latency
+│       └── transfer-load.js         # k6 benchmark script for RPS & p95 latency
 ├── docs/
-│   └── postman_collection.json    # Exported API collection for quick reviewer testing
-├── .env.example                   # Template for DATABASE_URL, REDIS_URL, WEBHOOK_SECRET, PORT
+│   └── postman_collection.json      # Exported API collection for quick reviewer testing
+├── .env.example                     # Template for DATABASE_URL, REDIS_URL, WEBHOOK_SECRET, PORT
 ├── .gitignore
 └── package.json
 ```
